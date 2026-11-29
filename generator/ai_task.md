@@ -25,6 +25,7 @@ Spouští ho API trigger z GitHub Action „Generate newsletter draft“ hned po
 - `text`: 2 až 4 věty, vlastními slovy. Čtyři věty jen tehdy, když je v podkladu něco opravdu zajímavého, co by se do tří nevešlo. Kratší je lepší než vycpané.
 - Používej **výhradně fakta**, která stojí v položce (`text`, `zivotni_data`), v `wiki_uvod`, v `wiki_dilo` a v odpovídajícím kandidátovi v `kandidati.json`. Nic nedoplňuj z paměti, nic nedomýšlej.
 - Uváděj konkrétní knihy, ale jen názvy a roky z `wiki_dilo`. Obsah knih nevyprávěj, pokud to v podkladu výslovně není. České vydání zmiň jen tehdy, když to podklad říká (řádky začínající „česky“).
+- Neuváděj dny v týdnu (pondělí, středa…), pokud nejsou přímo v podkladu; jména překladatelů, nakladatelů a další jména jen tehdy, když stojí v podkladu doslova.
 - Nevymýšlej citáty. Nehodnoť („geniální“, „nejvýznamnější“), pokud to takto není v podkladu.
 - Do textu nepatří kontroverze, politické angažmá ani soukromé okolnosti, i kdyby byly v `wiki_uvod`.
 - Číslo se rozesílá kolem 21. v měsíci. Události po 21. piš v budoucím čase („uplyne“, „si připomeneme“), události před tímto datem v minulém.

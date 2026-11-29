@@ -43,31 +43,61 @@ def call_claude(system, user):
     return "".join(b.get("text", "") for b in res["content"])
 
 
+WEEKDAYS = re.compile(r"\b(pondělí|úterý|úterk\w*|středa|středu|středy|čtvrtek|čtvrtk\w*|pátek|pátk\w*|sobot\w*|neděl\w*)\b", re.I)
+
+
+def unsupported(text, podklad):
+    """Jména (velké písmeno uprostřed věty) a dny v týdnu, které nestojí v podkladu."""
+    low = podklad.lower()
+    toks = text.split()
+    bad = []
+    for i, tok in enumerate(toks):
+        w = tok.strip(".,;:()„“\"'–—-!?")
+        if i == 0 or len(w) < 4 or not w[0].isupper() or toks[i - 1][-1:] in ".!?:":
+            continue
+        if w[:min(5, len(w) - 1)].lower() not in low:
+            bad.append(w)
+    bad += [m.group(0) for m in WEEKDAYS.finditer(text) if m.group(0).lower()[:4] not in low]
+    return sorted(set(bad))
+
+
 def rewrite_item(item, cand, system):
     podklad = {k: item.get(k, "") for k in ("typ", "nadpis", "text", "zivotni_data", "wiki_uvod", "wiki_dilo")}
+    podklad_txt = json.dumps(podklad, ensure_ascii=False, indent=1) + json.dumps(cand or {}, ensure_ascii=False)
     user = ("Přepiš tuto položku newsletteru. Použij jen fakta z podkladu.\n\n"
             "PODKLAD (položka):\n" + json.dumps(podklad, ensure_ascii=False, indent=1) +
             "\n\nKANDIDÁT (doplňující údaje):\n" + json.dumps(cand or {}, ensure_ascii=False, indent=1) +
             '\n\nVrať POUZE JSON: {"nadpis": "...", "text": "...", "podle_wiki": true nebo false}. '
             'podle_wiki je true jen tehdy, když jsi použil informace z wiki_uvod nebo wiki_dilo.')
-    out = None
-    for pokus in (1, 2):  # model občas vrátí useknutý JSON, jednou to zkusíme znovu
-        raw = call_claude(system, user)
+    extra, last = "", None
+    for pokus in (1, 2, 3):  # opakujeme při rozbitém JSON i při jménech, která nejsou v podkladu
+        raw = call_claude(system, user + extra)
         raw = re.sub(r"^```(?:json)?|```$", "", raw.strip(), flags=re.M).strip()
         try:
             out = json.loads(raw)
-            break
         except json.JSONDecodeError:
-            if pokus == 2:
+            if pokus == 3:
                 raise
-    nadpis, text = str(out["nadpis"]).strip(), str(out["text"]).strip()
+            continue
+        nadpis, text = str(out["nadpis"]).strip(), str(out["text"]).strip()
+        last = (nadpis, text, bool(out.get("podle_wiki")))
+        bad = unsupported(nadpis + ". " + text, podklad_txt)
+        if not bad:
+            break
+        extra = ("\n\nOPRAVA: v předchozím pokusu byla jména nebo údaje, které nejsou v podkladu: "
+                 + ", ".join(bad) + ". Přepiš text jen z podkladu, bez nich a bez dnů v týdnu.")
+        if pokus == 3:
+            warn(f"U „{nadpis}“ možná chybí v podkladu: {', '.join(bad)} – zkontroluj ručně.")
+    if last is None:
+        raise ValueError("model nevrátil použitelný text")
+    nadpis, text, podle_wiki = last
     if not nadpis or not text:
         raise ValueError("prázdný nadpis nebo text")
     if len(nadpis.split()) > 10:
         raise ValueError(f"nadpis má {len(nadpis.split())} slov")
     if len(text) > 900:
         raise ValueError("text je příliš dlouhý")
-    return nadpis, text, bool(out.get("podle_wiki"))
+    return nadpis, text, podle_wiki
 
 
 def main():

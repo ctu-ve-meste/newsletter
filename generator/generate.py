@@ -102,9 +102,16 @@ SELECT ?p ?pLabel ?pDescription ?birth ?bp ?death ?dp ?sl ?cs ?en WHERE {{
 """
 
 
-def sparql(q):
+def sparql(q, tries=3):
     url = "https://query.wikidata.org/sparql?format=json&query=" + urllib.parse.quote(q)
-    return json.loads(http(url, headers={"Accept": "application/sparql-results+json"}))["results"]["bindings"]
+    for i in range(tries):
+        try:
+            return json.loads(http(url, headers={"Accept": "application/sparql-results+json"}, timeout=90))["results"]["bindings"]
+        except (urllib.error.HTTPError, urllib.error.URLError, TimeoutError, OSError) as e:
+            code = getattr(e, "code", None)
+            if i == tries - 1 or (code is not None and code not in (429, 500, 502, 503, 504)):
+                raise
+            time.sleep(10 * (i + 1))   # Wikidata občas vyprší nebo vrátí 502, druhý pokus většinou projde
 
 
 def row_to_person(r, cz):
@@ -460,7 +467,7 @@ def pick_plain(cands, n):
 
 PROMPT = """Jsi redaktor měsíčního newsletteru čtenářského festivalu Čtu ve městě. Tón: vlídný, hravý, sousedský, česky, bez velkých slov o kultuře, bez politiky a kontroverzí.
 Z níže uvedených kandidátů vyber nejvýše {n} nejzajímavějších pro čtenáře (kandidáty typu "umrti" můžeš vybrat navíc, nepočítají se do limitu). U každého napiš nadpis (do 8 slov) a text (1-2 věty, vlastními slovy).
-PRAVIDLA: používej výhradně fakta uvedená v kandidátovi, nic nedomýšlej ani nedoplňuj z paměti. Nevymýšlej citáty. U úmrtí neutrální, důstojný tón.
+PRAVIDLA: používej výhradně fakta uvedená v kandidátovi, nic nedomýšlej ani nedoplňuj z paměti. Neuváděj dny v týdnu. Nevymýšlej citáty. U úmrtí neutrální, důstojný tón.
 Vrať jen JSON: {{"vybrane":[{{"id":"...","nadpis":"...","text":"..."}}]}}
 
 KANDIDÁTI:
@@ -531,7 +538,13 @@ def main():
     # novinky z webu nezabírají místo výročím z Wikidat: vybírají se zvlášť, nejvýše max_novinek_ai
     if novinky:
         have = {it["odkaz"] for it in chosen}
-        chosen += [it for it in (pick_ai(novinky, cfg.get("max_novinek_ai", 2)) or []) if it["odkaz"] not in have]
+        # novinka o osobě, která už v návrhu je (výročí, úmrtí, Nobelova cena z Wikidat), se nebere podruhé
+        byurl = {c["odkaz"]: c for c in cands}
+        known = {c["jmeno"].split()[-1][:6].lower() for c in cands
+                 if c.get("jmeno") and (c["odkaz"] in have or c["typ"] == "umrti")}
+        novinky_ok = [n for n in novinky
+                      if not any(k in (n.get("jmeno", "") + " " + n.get("udalost", "")).lower() for k in known)]
+        chosen += [it for it in (pick_ai(novinky_ok, cfg.get("max_novinek_ai", 2)) or []) if it["odkaz"] not in have]
     for it in chosen:
         wiki_enrich(it)
     svet += chosen
