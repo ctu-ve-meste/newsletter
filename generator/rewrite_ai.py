@@ -32,7 +32,7 @@ def rules():
 
 
 def call_claude(system, user):
-    body = json.dumps({"model": MODEL, "max_tokens": 800, "system": system,
+    body = json.dumps({"model": MODEL, "max_tokens": 2000, "system": system,
                        "messages": [{"role": "user", "content": user}]}).encode()
     req = urllib.request.Request(
         "https://api.anthropic.com/v1/messages", data=body,
@@ -50,9 +50,16 @@ def rewrite_item(item, cand, system):
             "\n\nKANDIDÁT (doplňující údaje):\n" + json.dumps(cand or {}, ensure_ascii=False, indent=1) +
             '\n\nVrať POUZE JSON: {"nadpis": "...", "text": "...", "podle_wiki": true nebo false}. '
             'podle_wiki je true jen tehdy, když jsi použil informace z wiki_uvod nebo wiki_dilo.')
-    raw = call_claude(system, user)
-    raw = re.sub(r"^```(?:json)?|```$", "", raw.strip(), flags=re.M).strip()
-    out = json.loads(raw)
+    out = None
+    for pokus in (1, 2):  # model občas vrátí useknutý JSON, jednou to zkusíme znovu
+        raw = call_claude(system, user)
+        raw = re.sub(r"^```(?:json)?|```$", "", raw.strip(), flags=re.M).strip()
+        try:
+            out = json.loads(raw)
+            break
+        except json.JSONDecodeError:
+            if pokus == 2:
+                raise
     nadpis, text = str(out["nadpis"]).strip(), str(out["text"]).strip()
     if not nadpis or not text:
         raise ValueError("prázdný nadpis nebo text")
