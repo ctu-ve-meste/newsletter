@@ -519,14 +519,19 @@ def main():
     ym = f"{year}-{month:02d}"
     print("Měsíc:", ym)
 
-    cands = wikidata_anniversaries(year, month, cfg) + wikidata_recent_deaths(cfg) + nobel(year, month) + rss(cfg.get("feeds", [])) + ai_novinky()
-    (ROOT / "kandidati.json").write_text(json.dumps(cands, ensure_ascii=False, indent=2), encoding="utf-8")
+    cands = wikidata_anniversaries(year, month, cfg) + wikidata_recent_deaths(cfg) + nobel(year, month) + rss(cfg.get("feeds", []))
+    novinky = ai_novinky()          # knižní události z webu (find_news_ai.py), vybírají se zvlášť a navíc
+    (ROOT / "kandidati.json").write_text(json.dumps(cands + novinky, ensure_ascii=False, indent=2), encoding="utf-8")
 
     svet = calendar_items(month)
     chosen = pick_ai(cands, cfg.get("max_polozek", 3))
     if chosen is None:
         chosen = pick_plain(cands, cfg.get("max_polozek", 3))
         # úmrtí v režimu bez AI nezařazujeme automaticky
+    # novinky z webu nezabírají místo výročím z Wikidat: vybírají se zvlášť, nejvýše max_novinek_ai
+    if novinky:
+        have = {it["odkaz"] for it in chosen}
+        chosen += [it for it in (pick_ai(novinky, cfg.get("max_novinek_ai", 2)) or []) if it["odkaz"] not in have]
     for it in chosen:
         wiki_enrich(it)
     svet += chosen

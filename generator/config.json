@@ -4,5 +4,6 @@
   "krok_vyroci_let": 25,
   "sitelinks_svet": 40,
   "sitelinks_cesko_slovensko": 8,
-  "feeds": []
+  "feeds": [],
+  "max_novinek_ai": 2
 }
