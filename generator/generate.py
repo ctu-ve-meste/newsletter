@@ -283,6 +283,21 @@ def rss(feeds):
     return out
 
 
+def ai_novinky():
+    """Kandidáti z generator/find_news_ai.py (knižní události z webu); starší než 45 dní se ignorují."""
+    f = ROOT / "novinky_ai.json"
+    if not f.exists():
+        return []
+    try:
+        d = json.loads(f.read_text(encoding="utf-8"))
+        if (dt.date.today() - dt.date.fromisoformat(d["vygenerovano"])).days > 45:
+            return []
+        return [c for c in d["kandidati"] if c.get("odkaz") and c.get("udalost")]
+    except Exception as e:
+        warn(f"novinky_ai.json se nepodařilo načíst: {e}")
+        return []
+
+
 # ---------- pevný kalendář a festival ----------
 
 def calendar_items(month):
@@ -504,7 +519,7 @@ def main():
     ym = f"{year}-{month:02d}"
     print("Měsíc:", ym)
 
-    cands = wikidata_anniversaries(year, month, cfg) + wikidata_recent_deaths(cfg) + nobel(year, month) + rss(cfg.get("feeds", []))
+    cands = wikidata_anniversaries(year, month, cfg) + wikidata_recent_deaths(cfg) + nobel(year, month) + rss(cfg.get("feeds", [])) + ai_novinky()
     (ROOT / "kandidati.json").write_text(json.dumps(cands, ensure_ascii=False, indent=2), encoding="utf-8")
 
     svet = calendar_items(month)

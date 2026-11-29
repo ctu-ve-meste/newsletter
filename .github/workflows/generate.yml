@@ -21,6 +21,12 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+      - name: Knižní události z webu (Claude API)
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          NEWS_MODEL: ${{ vars.NEWS_MODEL }}
+          WEB_SEARCH_TOOL: ${{ vars.WEB_SEARCH_TOOL }}
+        run: python generator/find_news_ai.py
       - name: Generate polozky.json
         env:
           MESIC: ${{ github.event.inputs.mesic }}
@@ -34,7 +40,7 @@ jobs:
           git config user.name "newsletter-bot"
           git config user.email "newsletter-bot@users.noreply.github.com"
           git rm -q --ignore-unmatch polozky_claude.json   # nový návrh = starý AI návrh už neplatí
-          git add polozky.json kandidati.json
+          git add polozky.json kandidati.json novinky_ai.json
           git diff --cached --quiet || git commit -m "Návrh newsletteru"
           git push
       - name: AI texty (Claude API)
