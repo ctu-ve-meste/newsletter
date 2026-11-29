@@ -1,17 +1,5 @@
 [
   {
-    "id": "Q76483-úmrtí",
-    "typ": "vyroci",
-    "jmeno": "Rainer Maria Rilke",
-    "popis": "rakouský básník a spisovatel (1875–1926)",
-    "udalost": "100 let od úmrtí",
-    "datum": "29. prosince",
-    "score": 166,
-    "zivotni_data": "4. prosince 1875 – 29. prosince 1926",
-    "zdroj": "Wikidata / Wikipedie",
-    "odkaz": "https://cs.wikipedia.org/wiki/Rainer_Maria_Rilke"
-  },
-  {
     "id": "Q216582-narození",
     "typ": "vyroci",
     "jmeno": "Filippo Tommaso Marinetti",
@@ -22,6 +10,18 @@
     "zivotni_data": "22. prosince 1876 – 2. prosince 1944",
     "zdroj": "Wikidata / Wikipedie",
     "odkaz": "https://cs.wikipedia.org/wiki/Filippo_Tommaso_Marinetti"
+  },
+  {
+    "id": "Q76483-úmrtí",
+    "typ": "vyroci",
+    "jmeno": "Rainer Maria Rilke",
+    "popis": "rakouský básník a spisovatel (1875–1926)",
+    "udalost": "100 let od úmrtí",
+    "datum": "29. prosince",
+    "score": 166,
+    "zivotni_data": "4. prosince 1875 – 29. prosince 1926",
+    "zdroj": "Wikidata / Wikipedie",
+    "odkaz": "https://cs.wikipedia.org/wiki/Rainer_Maria_Rilke"
   },
   {
     "id": "Q84455-narození",
@@ -48,13 +48,25 @@
     "odkaz": "https://cs.wikipedia.org/wiki/Margaret_Meadov%C3%A1"
   },
   {
+    "id": "Q352730-narození",
+    "typ": "vyroci",
+    "jmeno": "Treat Williams",
+    "popis": "americký herec",
+    "udalost": "75 let od narození",
+    "datum": "1. prosince",
+    "score": 45,
+    "zivotni_data": "1. prosince 1951 – 12. června 2023",
+    "zdroj": "Wikidata / Wikipedie",
+    "odkaz": "https://cs.wikipedia.org/wiki/Treat_Williams"
+  },
+  {
     "id": "Q8704-narození",
     "typ": "vyroci",
     "jmeno": "Walt Disney",
     "popis": "americký animátor, producent, režisér, scenárista, dabér a podnikatel, zakladatel The Walt Disney Company (1901—1966)",
     "udalost": "125 let od narození",
     "datum": "5. prosince",
-    "score": 218,
+    "score": 219,
     "zivotni_data": "5. prosince 1901 – 15. prosince 1966",
     "zdroj": "Wikidata / Wikipedie",
     "odkaz": "https://cs.wikipedia.org/wiki/Walt_Disney"
@@ -70,30 +82,6 @@
     "zivotni_data": "340 – 21. prosince 401",
     "zdroj": "Wikidata / Wikipedie",
     "odkaz": "https://cs.wikipedia.org/wiki/Anastasius_I."
-  },
-  {
-    "id": "Q352730-narození",
-    "typ": "vyroci",
-    "jmeno": "Treat Williams",
-    "popis": "americký herec",
-    "udalost": "75 let od narození",
-    "datum": "1. prosince",
-    "score": 45,
-    "zivotni_data": "1. prosince 1951 – 12. června 2023",
-    "zdroj": "Wikidata / Wikipedie",
-    "odkaz": "https://cs.wikipedia.org/wiki/Treat_Williams"
-  },
-  {
-    "id": "Q10088-narození",
-    "typ": "vyroci",
-    "jmeno": "Fateh Alí Tipú",
-    "popis": "sultán Maisúrského království",
-    "udalost": "275 let od narození",
-    "datum": "1. prosince",
-    "score": 65,
-    "zivotni_data": "1. prosince 1751 – 4. května 1799",
-    "zdroj": "Wikidata / Wikipedie",
-    "odkaz": "https://cs.wikipedia.org/wiki/Fateh_Al%C3%AD_Tip%C3%BA"
   },
   {
     "id": "Q310155-narození",
@@ -120,16 +108,16 @@
     "odkaz": "https://cs.wikipedia.org/wiki/George_B._McClellan"
   },
   {
-    "id": "Q489000-narození",
+    "id": "Q10088-narození",
     "typ": "vyroci",
-    "jmeno": "Tuomas Holopainen",
-    "popis": "finský hudebník a skladatel",
-    "udalost": "50 let od narození",
-    "datum": "25. prosince",
-    "score": 47,
-    "zivotni_data": "nar. 25. prosince 1976",
+    "jmeno": "Fateh Alí Tipú",
+    "popis": "sultán Maisúrského království",
+    "udalost": "275 let od narození",
+    "datum": "1. prosince",
+    "score": 65,
+    "zivotni_data": "1. prosince 1751 – 4. května 1799",
     "zdroj": "Wikidata / Wikipedie",
-    "odkaz": "https://cs.wikipedia.org/wiki/Tuomas_Holopainen"
+    "odkaz": "https://cs.wikipedia.org/wiki/Fateh_Al%C3%AD_Tip%C3%BA"
   },
   {
     "id": "Q551744-úmrtí",
@@ -144,28 +132,28 @@
     "odkaz": "https://cs.wikipedia.org/wiki/Jean_Richepin"
   },
   {
-    "id": "Q52937-narození",
+    "id": "Q155106-narození",
     "typ": "vyroci",
-    "jmeno": "Kristina I. Švédská",
-    "popis": "švédská královna",
-    "udalost": "400 let od narození",
-    "datum": "18. prosince",
-    "score": 86,
-    "zivotni_data": "18. prosince 1626 – 19. dubna 1689",
+    "jmeno": "Arturo Pérez-Reverte y Gutiérrez",
+    "popis": "španělský spisovatel",
+    "udalost": "75 let od narození",
+    "datum": "25. prosince",
+    "score": 47,
+    "zivotni_data": "nar. 25. prosince 1951",
     "zdroj": "Wikidata / Wikipedie",
-    "odkaz": "https://cs.wikipedia.org/wiki/Kristina_%C5%A0v%C3%A9dsk%C3%A1"
+    "odkaz": "https://cs.wikipedia.org/wiki/Arturo_P%C3%A9rez-Reverte"
   },
   {
-    "id": "Q60128-narození",
+    "id": "Q489000-narození",
     "typ": "vyroci",
-    "jmeno": "Alexandr Alexandrovič Fadějev",
-    "popis": "sovětský spisovatel",
-    "udalost": "125 let od narození",
-    "datum": "24. prosince",
-    "score": 45,
-    "zivotni_data": "24. prosince 1901 – 13. května 1956",
+    "jmeno": "Tuomas Holopainen",
+    "popis": "finský hudebník a skladatel",
+    "udalost": "50 let od narození",
+    "datum": "25. prosince",
+    "score": 47,
+    "zivotni_data": "nar. 25. prosince 1976",
     "zdroj": "Wikidata / Wikipedie",
-    "odkaz": "https://cs.wikipedia.org/wiki/Alexandr_Fad%C4%9Bjev"
+    "odkaz": "https://cs.wikipedia.org/wiki/Tuomas_Holopainen"
   },
   {
     "id": "Q47484-úmrtí",
@@ -180,28 +168,28 @@
     "odkaz": "https://cs.wikipedia.org/wiki/Andr%C3%A9_Gide"
   },
   {
-    "id": "Q20164564-narození",
+    "id": "Q60128-narození",
     "typ": "vyroci",
-    "jmeno": "Svetlana Žuchová",
-    "popis": "Slovenská spisovatelka a překladateka odborné literatury, vystudovala psychologii a medicínu, psychoterapeutka.",
-    "udalost": "50 let od narození",
+    "jmeno": "Alexandr Alexandrovič Fadějev",
+    "popis": "sovětský spisovatel",
+    "udalost": "125 let od narození",
     "datum": "24. prosince",
-    "score": 39,
-    "zivotni_data": "nar. 24. prosince 1976",
+    "score": 46,
+    "zivotni_data": "24. prosince 1901 – 13. května 1956",
     "zdroj": "Wikidata / Wikipedie",
-    "odkaz": "https://cs.wikipedia.org/wiki/Svetlana_%C5%BDuchov%C3%A1"
+    "odkaz": "https://cs.wikipedia.org/wiki/Alexandr_Fad%C4%9Bjev"
   },
   {
-    "id": "Q1988946-narození",
+    "id": "Q52937-narození",
     "typ": "vyroci",
-    "jmeno": "Jaroslav Marvan",
-    "popis": "český herec",
-    "udalost": "125 let od narození",
-    "datum": "11. prosince",
-    "score": 41,
-    "zivotni_data": "11. prosince 1901 – 21. května 1974",
+    "jmeno": "Kristina I. Švédská",
+    "popis": "švédská královna",
+    "udalost": "400 let od narození",
+    "datum": "18. prosince",
+    "score": 86,
+    "zivotni_data": "18. prosince 1626 – 19. dubna 1689",
     "zdroj": "Wikidata / Wikipedie",
-    "odkaz": "https://cs.wikipedia.org/wiki/Jaroslav_Marvan"
+    "odkaz": "https://cs.wikipedia.org/wiki/Kristina_%C5%A0v%C3%A9dsk%C3%A1"
   },
   {
     "id": "Q323738-úmrtí",
@@ -214,18 +202,6 @@
     "zivotni_data": "21. června 1895 – 15. prosince 1976",
     "zdroj": "Wikidata / Wikipedie",
     "odkaz": "https://cs.wikipedia.org/wiki/P%C5%99emysl_Pitter"
-  },
-  {
-    "id": "Q258715-narození",
-    "typ": "vyroci",
-    "jmeno": "Arnošt Lustig",
-    "popis": "český novinář, politický spisovatel, romanopisec a spisovatel (1926-2011)",
-    "udalost": "100 let od narození",
-    "datum": "21. prosince",
-    "score": 59,
-    "zivotni_data": "21. prosince 1926 – 26. února 2011",
-    "zdroj": "Wikidata / Wikipedie",
-    "odkaz": "https://cs.wikipedia.org/wiki/Arno%C5%A1t_Lustig"
   },
   {
     "id": "Q526473-narození",
@@ -276,16 +252,40 @@
     "odkaz": "https://cs.wikipedia.org/wiki/Pavel_B%C4%9Blobr%C3%A1dek"
   },
   {
-    "id": "Q380265-umrti-nedavno",
-    "typ": "umrti",
-    "jmeno": "Rjú Murakami",
-    "popis": "japonský spisovatel, scenárista a režisér",
-    "udalost": "nedávno zemřel/a",
-    "datum": "17. října",
-    "score": 45,
-    "zivotni_data": "19. února 1952 – 17. října 2026",
+    "id": "Q1988946-narození",
+    "typ": "vyroci",
+    "jmeno": "Jaroslav Marvan",
+    "popis": "český herec",
+    "udalost": "125 let od narození",
+    "datum": "11. prosince",
+    "score": 41,
+    "zivotni_data": "11. prosince 1901 – 21. května 1974",
     "zdroj": "Wikidata / Wikipedie",
-    "odkaz": "https://cs.wikipedia.org/wiki/Rj%C3%BA_Murakami"
+    "odkaz": "https://cs.wikipedia.org/wiki/Jaroslav_Marvan"
+  },
+  {
+    "id": "Q258715-narození",
+    "typ": "vyroci",
+    "jmeno": "Arnošt Lustig",
+    "popis": "český novinář, politický spisovatel, romanopisec a spisovatel (1926-2011)",
+    "udalost": "100 let od narození",
+    "datum": "21. prosince",
+    "score": 59,
+    "zivotni_data": "21. prosince 1926 – 26. února 2011",
+    "zdroj": "Wikidata / Wikipedie",
+    "odkaz": "https://cs.wikipedia.org/wiki/Arno%C5%A1t_Lustig"
+  },
+  {
+    "id": "Q20164564-narození",
+    "typ": "vyroci",
+    "jmeno": "Svetlana Žuchová",
+    "popis": "Slovenská spisovatelka a překladateka odborné literatury, vystudovala psychologii a medicínu, psychoterapeutka.",
+    "udalost": "50 let od narození",
+    "datum": "24. prosince",
+    "score": 39,
+    "zivotni_data": "nar. 24. prosince 1976",
+    "zdroj": "Wikidata / Wikipedie",
+    "odkaz": "https://cs.wikipedia.org/wiki/Svetlana_%C5%BDuchov%C3%A1"
   },
   {
     "id": "Q3394963-umrti-nedavno",
