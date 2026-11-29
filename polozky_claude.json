@@ -1,0 +1,58 @@
+{
+  "mesic": "2026-12",
+  "kafe_a_kniha": {
+    "cas": "",
+    "misto": "",
+    "adresa": "",
+    "odkaz": "",
+    "popis": "",
+    "datum": ""
+  },
+  "festival": [],
+  "svet_knih": [
+    {
+      "typ": "novinka",
+      "nadpis": "Booker Prize letos slaví sci-fi autor",
+      "text": "Cenu získal 81letý M. John Harrison za román The End of Everything. Je prvním autorem z prostředí sci-fi, který Booker Prize vyhrál, a zároveň nejstarším laureátem.",
+      "zivotni_data": "",
+      "wiki_url": "",
+      "zdroj": "The Booker Prizes",
+      "odkaz": "https://thebookerprizes.com/media-centre/press-releases/the-end-of-everything-by-m-john-harrison-wins-the-booker-prize-2026",
+      "zahrnout": true
+    },
+    {
+      "typ": "novinka",
+      "nadpis": "Hlasujte o Knihu roku 2026",
+      "text": "Lidové noviny spustily hlasování o Knihu roku 2026. Až třem titulům z šedesáti nabízených můžete dát svůj hlas.",
+      "zivotni_data": "",
+      "wiki_url": "",
+      "zdroj": "Zrzkův blog",
+      "odkaz": "https://www.zrzkuvblog.cz/kniha-roku-lidovych-novin-dva-hlasy-mam-jasne/",
+      "zahrnout": true
+    },
+    {
+      "typ": "novinka",
+      "nadpis": "Čtenářská výzva v Pardubicích pokračuje",
+      "text": "Vyplněné herní karty odevzdejte v knihovně Karla Čapka nejpozději do 18. prosince. Prosincovým tématem je kniha vydaná v roce 2026.",
+      "zivotni_data": "",
+      "wiki_url": "",
+      "zdroj": "Knihovna Karla Čapka Pardubice",
+      "odkaz": "https://www.kkpce.cz/aktuality/ctenarska-vyzva-2026/",
+      "zahrnout": true
+    },
+    {
+      "typ": "umrti",
+      "nadpis": "Vzpomínka na Janoscha",
+      "text": "Německý spisovatel a ilustrátor dětských knih Janosch zemřel ve věku 95 let na Tenerife. Připomeňme si jeho knihy o tygrovi a medvědovi, zejména Hurá do Panamy.",
+      "zivotni_data": "",
+      "wiki_url": "",
+      "zdroj": "TASR / Teraz.sk",
+      "odkaz": "https://www.teraz.sk/zahranicie/smutna-sprava-zomrel-znamy-spisovate/1005307-clanok.html",
+      "zahrnout": false
+    }
+  ],
+  "vzkaz": "",
+  "ai": {
+    "vygenerovano": "2026-11-29"
+  }
+}
