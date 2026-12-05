@@ -92,6 +92,9 @@ function onOpen() {
     .addItem('Smazat nepotvrzené po 30 dnech', 'purgePending')
     .addItem('Zálohovat odběratele teď', 'backupSubscribers')
     .addItem('Nainstalovat automatické spouštěče', 'installTriggers')
+    .addItem('Zkušební žádost jen mně', 'sendConsentTest')
+    .addItem('Naplánovat žádosti na pondělí 9:00', 'scheduleConsentMonday')
+    .addItem('Zrušit naplánované žádosti', 'cancelScheduledConsent')
     .addToUi();
 }
 
@@ -136,24 +139,149 @@ function prepareRows() {
 
 /* ---------- žádost o souhlas / potvrzení odběru ---------- */
 
+const SAMPLE_IN_CONSENT = true;
+const SCHEDULE_WHEN = '2026-12-07 09:00';   // pondělí 9:00 (časové pásmo TZ)
+
+const PREVIEW_BANNER = 'Takhle bude vypadat newsletter. Prosincové číslo jsme poslali právě tímto e-mailem, další, lednové, pošleme za měsíc těm, kdo potvrdí odběr.';
+
+/** Načte připravené číslo (polozky.json + AI texty) stejně jako schvalovací stránka. Bez Kafe&kniha, dokud není kavárna potvrzená. */
+function loadPreviewData_() {
+  const r = fetchJson_(prop_('ITEMS_URL'));
+  if (r.code !== 200) throw new Error('polozky.json HTTP ' + r.code);
+  const data = JSON.parse(r.text);
+  try {
+    const a = fetchJson_(aiUrl_());
+    if (a.code === 200) {
+      const copy = JSON.parse(JSON.stringify(data));
+      const res = mergeAi_(copy, JSON.parse(a.text));
+      if (res.used) Object.keys(copy).forEach(function (k) { data[k] = copy[k]; });
+    }
+  } catch (e) { log_('ukázka v žádosti', 'AI texty nenačteny: ' + e); }
+  const k = data.kafe_a_kniha;
+  if (!k || !k.misto) data.kafe_a_kniha = { zahrnout: false };   // bez potvrzené kavárny sekci nezobrazovat
+  return data;
+}
+
+let SAMPLE_CACHE_ = null;   // ukázka se při jednom běhu sestaví jen jednou (jinak by se pro každý e-mail znovu stahoval GitHub)
+
+function sampleBlock_() {
+  if (SAMPLE_CACHE_ !== null) return SAMPLE_CACHE_;
+  SAMPLE_CACHE_ = sampleBlockBuild_();
+  return SAMPLE_CACHE_;
+}
+
+function sampleBlockBuild_() {
+  const link = prop_('WEBAPP_URL') + '?a=sample';
+  const fallback = '<p style="font-size:14px"><a href="' + link + '">Podívat se na vymyšlenou ukázku newsletteru</a></p>';
+  if (!SAMPLE_IN_CONSENT) return fallback;
+  try {
+    let d;
+    try { d = loadPreviewData_(); } catch (e) { log_('ukázka v žádosti', 'použita vymyšlená ukázka: ' + e); d = sampleData_(); }
+    const banner = d === undefined || d.mesic === '2027-01' ? SAMPLE_BANNER : PREVIEW_BANNER;
+    let h = buildHtml_(d, '#', banner, {});
+    h = String(h).replace(/^[\s\S]*?<body[^>]*>/i, '').replace(/<\/body>[\s\S]*$/i, '');
+    h = h.replace(/Tento e-mail dostáváte[\s\S]*?odhlásit“\)\./i, 'V každém čísle bude dole odkaz „Odhlásit odběr“.');
+    if (h.length < 200) return fallback;
+    return '<p style="font:bold 13px Arial,sans-serif;color:#666;margin:24px 0 6px">TAKHLE BUDE NEWSLETTER VYPADAT:</p>'
+      + '<div style="border:1px solid #ccc;max-width:600px">' + h + '</div>';
+  } catch (e) {
+    log_('ukázka v žádosti', 'chyba: ' + e);
+    return fallback;
+  }
+}
+
 function consentHtml_(name, token, mode) {
   const link = prop_('WEBAPP_URL') + '?a=confirm&t=' + encodeURIComponent(token);
   const hi = name ? 'Dobrý den, ' + esc_(name) + ',' : 'Dobrý den,';
   const intro = mode === 'signup'
-    ? '<p>někdo (snad vy) zadal tuto adresu ve formuláři na ctuvemeste.cz pro odběr newsletteru Čtu ve městě. Jednou měsíčně vám napíšeme, kde a kdy se čte příště (třeba Kafe&amp;kniha, první neděli v měsíci), a občas přidáme zajímavost ze světa knih.</p>'
-    : '<p>před časem jste nám při registraci na naši akci nechali e-mail. Děkujeme, že jste přišli číst.</p>'
-      + '<p>Rádi bychom vám jednou měsíčně napsali, kde a kdy se čte příště (třeba Kafe&amp;kniha, první neděli v měsíci) a občas přidali zajímavost ze světa knih. Žádný spam.</p>';
+    ? '<p style="margin:0 0 16px">někdo (snad vy) zadal tuto adresu ve formuláři na ctuvemeste.cz pro odběr newsletteru Čtu ve městě. Jednou měsíčně vám napíšeme, co se u nás chystá a kde se čte příště, a občas přidáme zajímavost ze světa knih.</p>'
+    : '<p style="margin:0 0 16px">před časem jste nám při registraci na naši akci nechali e-mail. Děkujeme, že jste přišli číst. Bylo nám s vámi fajn.</p>'
+      + '<p style="margin:0 0 16px">Rádi bychom vám jednou měsíčně napsali, co se u nás chystá a kde se čte příště, a občas přidali zajímavost ze světa knih. Žádný spam.</p>';
   const outro = mode === 'signup'
-    ? '<p>Pokud jste to nebyli vy, nic nedělejte. Nic vám nepřijde.</p>'
-    : `<p>Pokud nechcete, nic nedělejte. Nic vám nepošleme a vaši adresu do ${PENDING_DAYS} dnů smažeme. Tuto zprávu posíláme jen jednou.</p>`;
-  return `<div style="font:16px/1.6 Georgia,serif;color:#111;max-width:560px">
-<p>${hi}</p>
-${intro}
-<p><a href="${link}" style="display:inline-block;background:#000;color:${YELLOW};padding:12px 22px;text-decoration:none;font-family:Arial,sans-serif;font-weight:bold">${mode === 'signup' ? 'Potvrdit odběr' : 'Chci odebírat'}</a></p>
-<p style="font-size:14px"><a href="${prop_('WEBAPP_URL')}?a=sample">Podívat se na vymyšlenou ukázku newsletteru</a></p>
-${outro}
-<p style="color:#666;font-size:13px">${ORG.name}, ${ORG.addr}, IČ ${ORG.ico}<br><a href="${ORG.web}">${ORG.web.replace('https://', '')}</a> · ${ORG.mail}</p>
-</div>`;
+    ? '<p style="margin:0 0 16px">Pokud jste to nebyli vy, nic nedělejte. Nic vám nepřijde.</p>'
+    : '<div style="background:#FFE95A;color:#000;padding:14px 18px;font:15px/1.5 Arial,sans-serif;margin:24px 0 8px;max-width:560px">'
+      + '<b>Nechcete newsletter?</b><br>Nic nedělejte. Nic vám nepošleme a vaši adresu do ' + PENDING_DAYS + ' dnů smažeme. '
+      + 'Můžete také odpovědět na tento e-mail slovem „odhlásit“. Tuto zprávu posíláme jen jednou.</div>';
+  return '<div style="font:16px/1.6 Georgia,serif;color:#111;max-width:600px">'
+    + '<p style="margin:0 0 16px">' + hi + '</p>' + intro
+    + '<p style="margin:0 0 16px"><a href="' + link + '" style="display:inline-block;background:#000;color:' + YELLOW + ';padding:12px 22px;text-decoration:none;font-family:Arial,sans-serif;font-weight:bold">' + (mode === 'signup' ? 'Potvrdit odběr' : 'Chci odebírat') + '</a></p>'
+    + (mode === 'signup' ? '' : sampleBlock_() + '<p style="margin:0 0 16px"><a href="' + link + '" style="display:inline-block;background:#000;color:' + YELLOW + ';padding:12px 22px;text-decoration:none;font-family:Arial,sans-serif;font-weight:bold">' + (mode === 'signup' ? 'Potvrdit odběr' : 'Chci odebírat') + '</a></p>')
+    + outro
+    + '<p style="margin:0 0 16px">Za celý tým Čtu ve městě</p>'
+    + '<p style="color:#666;font-size:13px">' + ORG.name + ', ' + ORG.addr + ', IČ ' + ORG.ico + '<br><a href="' + ORG.web + '">' + ORG.web.replace('https://', '') + '</a> · ' + ORG.mail + '</p>'
+    + '</div>';
+}
+
+/** Zkušební žádost jen na ADMIN_EMAILS. Tlačítko v ní nic nezmění (token je zkušební). */
+function sendConsentTest() {
+  const html = consentHtml_('', 'zkusebni-token', 'import');
+  admins_().forEach(a => sendMail_(a, '[ZKOUŠKA] Chcete vědět, kdy se čte příště?', html, stripTags_(html)));
+  log_('zkušební žádost', 'odesláno: ' + admins_().length);
+  notify_('Zkušební žádost odeslána na: ' + admins_().join(', '));
+}
+
+/** Zkušební potvrzení odběru přes web (varianta „signup“) jen na ADMIN_EMAILS. Tlačítko v ní nic nezmění (token je zkušební). */
+function sendConsentTestSignup() {
+  const html = consentHtml_('', 'zkusebni-token', 'signup');
+  admins_().forEach(a => sendMail_(a, '[ZKOUŠKA] Potvrďte odběr newsletteru Čtu ve městě', html, stripTags_(html)));
+  log_('zkušební potvrzení odběru', 'odesláno: ' + admins_().length);
+  notify_('Zkušební potvrzení odběru odesláno na: ' + admins_().join(', '));
+}
+
+/** Ostrá zkouška žádosti: pošle první adrese z ADMIN_EMAILS skutečný mail (varianta „import“, s ukázkou) a zapíše ji do listu jako „čeká“ se skutečným tokenem.
+ *  Tlačítko „Chci odebírat“ v něm opravdu potvrdí odběr. Řádek je označen zdrojem „zkouška“, v rozeslání v pondělí se přeskočí (žádost už je odeslaná).
+ *  Po zkoušce ho případně smaž ručně z listu Odběratelé. */
+function sendConsentTestReal() {
+  const email = admins_()[0].toLowerCase();
+  const sh = sheet_();
+  const last = sh.getLastRow();
+  let row = 0;
+  if (last >= 2) {
+    const emails = sh.getRange(2, COL.EMAIL, last - 1, 1).getValues().flat().map(e => String(e).trim().toLowerCase());
+    const idx = emails.indexOf(email);
+    if (idx >= 0) row = idx + 2;
+  }
+  if (!row) { row = last + 1; sh.getRange(row, COL.EMAIL).setValue(email); }
+  const token = Utilities.getUuid();
+  sh.getRange(row, COL.STAV).setValue(ST.CEKA);
+  sh.getRange(row, COL.TOKEN).setValue(token);
+  sh.getRange(row, COL.POTVRZENO).setValue('');
+  sh.getRange(row, COL.ODHLASENO).setValue('');
+  sh.getRange(row, COL.ZADOST).setValue(new Date());
+  sh.getRange(row, COL.ZDROJ).setValue('zkouška');
+  const html = consentHtml_('', token, 'import');
+  sendMail_(email, 'Chcete vědět, kdy se čte příště?', html, stripTags_(html));
+  log_('ostrá zkouška žádosti', email + ', řádek ' + row);
+  notify_('Ostrá zkouška odeslána na ' + email + '. Po kliknutí na tlačítko se v listu Odběratelé změní stav na „odebírá“.');
+}
+
+/** Naplánuje jednorázové rozeslání. Čas odeslání Google nedodrží přesně, počítej s odchylkou do cca 15 minut. */
+function scheduleConsentMonday() {
+  cancelScheduledConsent_();
+  const when = Utilities.parseDate(SCHEDULE_WHEN, TZ, 'yyyy-MM-dd HH:mm');
+  if (when.getTime() < Date.now() + 60000) throw new Error('Naplánovaný čas ' + SCHEDULE_WHEN + ' už uplynul. Uprav SCHEDULE_WHEN.');
+  ScriptApp.newTrigger('runScheduledConsent_').timeBased().at(when).create();
+  log_('plán žádostí', SCHEDULE_WHEN);
+  notify_('Žádosti o souhlas se odešlou ' + SCHEDULE_WHEN + ' (' + TZ + '). Do té doby můžeš v menu zvolit „Zrušit naplánované žádosti“.');
+}
+
+function runScheduledConsent_() {
+  try { sendConsentRequests(); }
+  finally { cancelScheduledConsent_(); }   // spouštěč se po použití smaže
+}
+
+function cancelScheduledConsent_() {
+  let n = 0;
+  ScriptApp.getProjectTriggers().forEach(t => {
+    if (t.getHandlerFunction() === 'runScheduledConsent_') { ScriptApp.deleteTrigger(t); n++; }
+  });
+  return n;
+}
+
+function cancelScheduledConsent() {
+  const n = cancelScheduledConsent_();
+  log_('plán žádostí', 'zrušeno: ' + n);
+  notify_(n ? 'Naplánované odeslání zrušeno.' : 'Nic naplánováno nebylo.');
 }
 
 function sendConsentRequests() {
@@ -298,7 +426,7 @@ function doGet(e) {
   const p = (e && e.parameter) || {};
   if (p.a === 'confirm') {
     const r = setStatus_(p.t, 'confirm');
-    if (r === true) return page_('Děkujeme', '<p>Máte to hotové. Ozveme se vám jednou měsíčně. Odhlásit se můžete kdykoli odkazem v každém e-mailu.</p>');
+    if (r === true) return page_('Děkujeme', '<p>Ozveme se vám jednou měsíčně. Odhlásit se můžete kdykoli odkazem v každém e-mailu.</p>');
     if (r === 'odhlasen') return page_('Už jste odhlášeni', '<p>Tuto adresu jste dříve odhlásili. Pokud chcete odebírat znovu, přihlaste se na <a href="' + esc_(prop_('WEBAPP_URL')) + '?a=signup">tomto formuláři</a>.</p>');
     return page_('Odkaz nefunguje', '<p>Odkaz je neplatný nebo starý. Napište nám na ' + ORG.mail + '.</p>');
   }
@@ -769,7 +897,7 @@ function sampleData_() {
   return {
     mesic: '2027-01',
     kafe_a_kniha: {
-      datum: 'neděle (vždy první v měsíci)', cas: '14:00–16:00',
+      datum: 'neděle (termín upřesníme)', cas: '14:00–16:00',
       misto: 'Ukázková kavárna', adresa: 'Vymyšlená 1, Frýdek-Místek',
       popis: 'Tady bude pozvánka na čtení v kavárně. Údaje jsou vymyšlené.', odkaz: ORG.web
     },
