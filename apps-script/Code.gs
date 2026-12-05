@@ -93,7 +93,7 @@ function onOpen() {
     .addItem('Zálohovat odběratele teď', 'backupSubscribers')
     .addItem('Nainstalovat automatické spouštěče', 'installTriggers')
     .addItem('Zkušební žádost jen mně', 'sendConsentTest')
-    .addItem('Naplánovat žádosti na pondělí 9:00', 'scheduleConsentMonday')
+    .addItem('Naplánovat žádosti na pondělí 11:00', 'scheduleConsentMonday')
     .addItem('Zrušit naplánované žádosti', 'cancelScheduledConsent')
     .addToUi();
 }
@@ -140,7 +140,7 @@ function prepareRows() {
 /* ---------- žádost o souhlas / potvrzení odběru ---------- */
 
 const SAMPLE_IN_CONSENT = true;
-const SCHEDULE_WHEN = '2026-12-07 09:00';   // pondělí 9:00 (časové pásmo TZ)
+const SCHEDULE_WHEN = '2026-12-07 11:00';   // pondělí 11:00 (časové pásmo TZ)
 
 const PREVIEW_BANNER = 'Takhle bude vypadat newsletter. Prosincové číslo jsme poslali právě tímto e-mailem, další, lednové, pošleme za měsíc těm, kdo potvrdí odběr.';
 
