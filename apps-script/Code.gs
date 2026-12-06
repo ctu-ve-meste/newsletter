@@ -207,6 +207,7 @@ function consentHtml_(name, token, mode) {
     + '<p style="margin:0 0 16px"><a href="' + link + '" style="display:inline-block;background:#000;color:' + YELLOW + ';padding:12px 22px;text-decoration:none;font-family:Arial,sans-serif;font-weight:bold">' + (mode === 'signup' ? 'Potvrdit odběr' : 'Chci odebírat') + '</a></p>'
     + (mode === 'signup' ? '' : sampleBlock_() + '<p style="margin:0 0 16px"><a href="' + link + '" style="display:inline-block;background:#000;color:' + YELLOW + ';padding:12px 22px;text-decoration:none;font-family:Arial,sans-serif;font-weight:bold">' + (mode === 'signup' ? 'Potvrdit odběr' : 'Chci odebírat') + '</a></p>')
     + outro
+    + (mode === 'signup' ? '' : '<p style="margin:0 0 16px">Krásné svátky s knížkou v ruce a hodně dobrých příběhů v novém roce!</p>')
     + '<p style="margin:0 0 16px">Za celý tým Čtu ve městě</p>'
     + '<p style="color:#666;font-size:13px">' + ORG.name + ', ' + ORG.addr + ', IČ ' + ORG.ico + '<br><a href="' + ORG.web + '">' + ORG.web.replace('https://', '') + '</a> · ' + ORG.mail + '</p>'
     + '</div>';
