@@ -207,7 +207,6 @@ function consentHtml_(name, token, mode) {
     + '<p style="margin:0 0 16px"><a href="' + link + '" style="display:inline-block;background:#000;color:' + YELLOW + ';padding:12px 22px;text-decoration:none;font-family:Arial,sans-serif;font-weight:bold">' + (mode === 'signup' ? 'Potvrdit odběr' : 'Chci odebírat') + '</a></p>'
     + (mode === 'signup' ? '' : sampleBlock_() + '<p style="margin:0 0 16px"><a href="' + link + '" style="display:inline-block;background:#000;color:' + YELLOW + ';padding:12px 22px;text-decoration:none;font-family:Arial,sans-serif;font-weight:bold">' + (mode === 'signup' ? 'Potvrdit odběr' : 'Chci odebírat') + '</a></p>')
     + outro
-    + (mode === 'signup' ? '' : '<p style="margin:0 0 16px">Přejeme vám klidné svátky, pod stromečkem pěknou knížku a v novém roce hodně času na čtení.</p>')
     + '<p style="margin:0 0 16px">Za celý tým Čtu ve městě</p>'
     + '<p style="color:#666;font-size:13px">' + ORG.name + ', ' + ORG.addr + ', IČ ' + ORG.ico + '<br><a href="' + ORG.web + '">' + ORG.web.replace('https://', '') + '</a> · ' + ORG.mail + '</p>'
     + '</div>';
@@ -798,7 +797,7 @@ function buildHtml_(d, unsubUrl, banner, ctx) {
   const dates = i => i.zivotni_data
     ? `<p style="margin:-4px 0 10px;font:13px Arial,sans-serif;color:#999">(${esc_(i.zivotni_data)})</p>` : '';
   const caption = i => i.foto_popisek
-    ? `<div style="font:12px/1.3 Arial,sans-serif;color:#888;padding-top:4px">${esc_(i.foto_popisek)}${url_(i.foto_odkaz) ? ` · <a href="${url_(i.foto_odkaz)}" style="color:#888">zdroj</a>` : ''}</div>` : '';
+    ? `<div style="font:12px/1.3 Arial,sans-serif;color:#888;padding-top:4px;width:150px;max-width:100%;word-wrap:break-word;overflow-wrap:anywhere;word-break:break-word">${esc_(i.foto_popisek)}${url_(i.foto_odkaz) ? ` · <a href="${url_(i.foto_odkaz)}" style="color:#888">zdroj</a>` : ''}</div>` : '';
   const wiki = i => i.wiki_text
     ? `<p style="margin:0 0 8px;font:15px/1.6 Georgia,serif;color:#ccc">${esc_(i.wiki_text).replace(/\r?\n/g, '<br>')} <span style="font:12px Arial,sans-serif;color:#888">(${url_(i.wiki_odkaz) ? `<a href="${url_(i.wiki_odkaz)}" style="color:#888">Wikipedie</a>` : 'Wikipedie'}, CC BY-SA 4.0)</span></p>`
     : (i.podle_wiki
