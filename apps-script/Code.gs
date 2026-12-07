@@ -105,7 +105,8 @@ function installTriggers() {
   ScriptApp.newTrigger('purgePending').timeBased().everyDays(1).atHour(4).create();
   ScriptApp.newTrigger('backupSubscribers').timeBased().onWeekDay(ScriptApp.WeekDay.MONDAY).atHour(3).create();
   ScriptApp.newTrigger('remindApproval').timeBased().onMonthDay(21).atHour(8).create();
-  notify_('Spouštěče nainstalovány: odhlášení z e-mailů hodinově, vrácené e-maily každých 6 hodin, mazání nepotvrzených denně, záloha v pondělí, upomínka ke schválení 21. v měsíci.');
+  ScriptApp.newTrigger('runMonthlyNewsletter').timeBased().everyDays(1).atHour(9).create();
+  notify_('Spouštěče nainstalovány: odhlášení z e-mailů hodinově, vrácené e-maily každých 6 hodin, mazání nepotvrzených denně, záloha v pondělí, upomínka ke schválení 21. v měsíci, plánované odeslání newsletteru (denní kontrola v 9:00, posílá se 1. v měsíci).');
 }
 
 /** 21. v měsíci pošle adminům odkaz na schvalovací stránku (GitHub Action generuje návrh 20.). */
@@ -601,7 +602,8 @@ function saveIssue_(d, stav) {
     }
     const cur = data[row - 1];
     const id = String(cur[0]);
-    const newStav = (cur[3] === 'odesláno' || stav === 'odesláno') ? 'odesláno' : stav;
+    const newStav = (cur[3] === 'odesláno' || stav === 'odesláno') ? 'odesláno'
+      : (cur[3] === 'naplánováno' && stav === 'test') ? 'naplánováno' : stav;   // test plán neruší
     sh.getRange(row, 3).setValue(subject_(d));
     sh.getRange(row, 4).setValue(newStav);
     sh.getRange(row, 5).setValue(now);
@@ -996,6 +998,12 @@ function adminSend(key, d, mode) {
     log_('test newsletteru', subj);
     return { poslano: admins_().length, zbyva: stats_(d.mesic).zbyva, test: true };
   }
+  return sendIssue_(d);
+}
+
+/** Ostré odeslání čísla všem odběratelům (ruční tlačítko i plánované odeslání 1. v měsíci). */
+function sendIssue_(d) {
+  const subj = subject_(d);
   try { processUnsubReplies(); } catch (e) { Logger.log('processUnsubReplies před odesláním: ' + e); }
   try { processBounces(); } catch (e) { Logger.log('processBounces před odesláním: ' + e); }
   const id = saveIssue_(d, 'odesláno');
@@ -1030,4 +1038,66 @@ function adminSend(key, d, mode) {
   }
   log_('odeslání newsletteru', subj + ': odesláno ' + sent + (failed ? ', chyb ' + failed : ''));
   return { poslano: sent, zbyva: stats_(d.mesic).zbyva, test: false };
+}
+
+/* ---------- potvrzení a plánované odeslání 1. v měsíci ---------- */
+
+function monthKey_(date) { return Utilities.formatDate(date, TZ, 'yyyy-MM'); }
+function nextMonthKey_(date) { return monthKey_(new Date(date.getFullYear(), date.getMonth() + 1, 15)); }
+
+function scheduledIssue_(mesic) {
+  const data = archSheet_().getDataRange().getValues();
+  for (let i = 1; i < data.length; i++) {
+    if (issueKey_(data[i][1]) === mesic && data[i][3] === 'naplánováno') {
+      try { return JSON.parse(data[i][6]); } catch (e) { return null; }
+    }
+  }
+  return null;
+}
+
+/** Tlačítko „Potvrdit a naplánovat“: uloží upravené číslo a 1. dne jeho měsíce v 9:00 se samo odešle. */
+function adminSchedule(key, d) {
+  checkKey_(key);
+  if (!/^\d{4}-\d{2}$/.test(d.mesic || '')) throw new Error('Číslo nemá měsíc ve tvaru RRRR-MM.');
+  if (d.kafe_a_kniha && d.kafe_a_kniha.zahrnout !== false && !String(d.kafe_a_kniha.misto || '').trim()) {
+    throw new Error('U Kafe&kniha chybí kavárna. Doplň ji, nebo odškrtni „zahrnout“.');
+  }
+  if (d.mesic < monthKey_(new Date())) throw new Error('Tento měsíc už je minulost.');
+  saveIssue_(d, 'naplánováno');
+  log_('newsletter naplánován', subject_(d));
+  return { kdy: '1. ' + d.mesic.slice(5).replace(/^0/, '') + '. ' + d.mesic.slice(0, 4) + ' v 9:00' };
+}
+
+function adminUnschedule(key, d) {
+  checkKey_(key);
+  saveIssue_(d, 'koncept');
+  log_('plán newsletteru zrušen', subject_(d));
+  return true;
+}
+
+/** Denně v 9:00. 1. v měsíci odešle potvrzené číslo; jinak hlídá, aby nic nezůstalo nepotvrzené. */
+function runMonthlyNewsletter() {
+  const now = new Date();
+  const day = now.getDate();
+  const link = prop_('WEBAPP_URL') + '?a=admin&key=' + encodeURIComponent(prop_('ADMIN_KEY'));
+  const mail = (subj, html) => admins_().forEach(a => sendMail_(a, subj, html, stripTags_(html)));
+  if (day === 1) {
+    const d = scheduledIssue_(monthKey_(now));
+    if (!d) {
+      mail('Newsletter Čtu ve městě: tento měsíc se NEODESLAL',
+        '<p>Číslo nebylo potvrzené, proto se neodeslalo. Otevři schvalovací stránku, zkontroluj ho a buď ho odešli hned, nebo ho potvrď.</p><p><a href="' + link + '">Otevřít schvalovací stránku</a></p>');
+      return;
+    }
+    const r = sendIssue_(d);
+    log_('plánované odeslání', 'odesláno ' + r.poslano + ', zbývá ' + r.zbyva);
+    mail('Newsletter Čtu ve městě: odesláno ' + r.poslano + ' odběratelům',
+      '<p>Plánované odeslání proběhlo.' + (r.zbyva > 0 ? ' Zbývá poslat <b>' + r.zbyva + '</b> adres (limit skriptu nebo denní limit). Otevři schvalovací stránku a klikni na „Odeslat všem hned“, naváže se.' : '') + '</p><p><a href="' + link + '">Schvalovací stránka</a></p>');
+    return;
+  }
+  if (day === 25 || day === 28) {
+    if (!scheduledIssue_(nextMonthKey_(now))) {
+      mail('Newsletter Čtu ve městě: čeká na potvrzení (odeslání 1.)',
+        '<p>Číslo na příští měsíc ještě není potvrzené. Bez potvrzení se 1. neodešle.</p><p><a href="' + link + '">Otevřít schvalovací stránku</a></p>');
+    }
+  }
 }

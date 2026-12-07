@@ -35,7 +35,9 @@
   <div id="buttons" style="display:none">
     <button class="sec" onclick="preview()">Náhled</button>
     <button class="sec" onclick="send('test')">Poslat test mně</button>
-    <button onclick="send('all')" id="sendAll">Odeslat všem odběratelům</button>
+    <button onclick="schedule()" id="schedBtn">Potvrdit a naplánovat na 1. v měsíci</button>
+    <button class="sec" onclick="unschedule()">Zrušit plán</button>
+    <button class="sec" onclick="send('all')" id="sendAll">Odeslat všem hned</button>
   </div>
   <iframe id="pv" style="display:none"></iframe>
 </main>
@@ -175,6 +177,18 @@ function send(mode){
     el('status').innerHTML = (r.test?'Test odeslán.':'Odesláno: <b>'+r.poslano+'</b>.')+' Zbývá poslat: <b>'+r.zbyva+'</b>'
       +(!r.test && r.zbyva>0 ? ' – klikni znovu na „Odeslat všem“, navážeme tam, kde jsme skončili.' : '.');
   }).withFailureHandler(function(e){btns.forEach(function(b){b.disabled=false;});fail(e);}).adminSend(KEY, d, mode);
+}
+function schedule(){
+  var d = collect();
+  if (!confirm('Potvrdit toto číslo? Odešle se samo '+d.mesic+'-01 v 9:00. Zkontroloval jsi náhled, odkazy a test?')) return;
+  google.script.run.withSuccessHandler(function(r){
+    el('status').innerHTML = 'Naplánováno na <b>'+r.kdy+'</b>. Do té doby můžeš číslo upravit a potvrdit znovu, nebo plán zrušit.';
+  }).withFailureHandler(fail).adminSchedule(KEY, d);
+}
+function unschedule(){
+  google.script.run.withSuccessHandler(function(){
+    el('status').textContent = 'Plán zrušen, číslo se samo neodešle.';
+  }).withFailureHandler(fail).adminUnschedule(KEY, collect());
 }
 
 google.script.run.withSuccessHandler(function(r){
