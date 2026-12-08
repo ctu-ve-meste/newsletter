@@ -89,7 +89,7 @@ Odkaz „Zobrazit v prohlížeči“ v e-mailu pak vede na web. Když uložení 
 Nastavení (jednorázově):
 1. GitHub → Settings → Developer settings → **Fine-grained personal access token**, přístup jen k repozitářům `newsletter` a `web`,
    oprávnění: `newsletter` → *Contents: Read and write*, `web` → *Actions: Read and write*. Nejlépe z účtu spolku, ne osobního.
-2. Do Vlastností skriptu přidej `GITHUB_TOKEN` (ten token) a `WEB_URL` (např. `https://ctu-ve-meste.github.io/web`,
+2. Do Vlastností skriptu přidej `GITHUB_TOKEN` (ten token) a `WEB_URL` (např. `https://www.ctuvemeste.cz`,
    po přepnutí domény `https://www.ctuvemeste.cz`).
 3. Token nikdy nepatří do repa. Bez obou vlastností se archiv na web neukládá a vše funguje jako dřív.
 4. Testovací e-maily (`[TEST]`) na web nejdou, jejich odkaz zůstává na Apps Scriptu.
