@@ -11,7 +11,7 @@
  *   ADMIN_EMAILS – e-maily, kam chodí testy, oddělené čárkou
  *   ITEMS_URL    – raw URL souboru polozky.json z GitHubu
  *   GITHUB_TOKEN – (nepovinné) token pro uložení vydání na web, viz README, část G
- *   WEB_URL      – (nepovinné) adresa webu bez lomítka na konci, např. https://ctu-ve-meste.github.io/web
+ *   WEB_URL      – (nepovinné) adresa webu bez lomítka na konci, např. https://www.ctuvemeste.cz
  *   ITEMS_URL_AI – (nepovinné) raw URL souboru polozky_claude.json; když chybí, odvodí se z ITEMS_URL
  */
 
@@ -26,14 +26,14 @@ const ORG = {
   fb: 'https://www.facebook.com/ctuvemeste/',
   ig: 'https://www.instagram.com/ctuvemeste_cz/',
   mail: 'newsletter@ctuvemeste.cz',
-  privacy: 'https://ctu-ve-meste.github.io/web/ochrana-osobnich-udaju/'          // adresa stránky se zásadami zpracování osobních údajů (zobrazí se u přihlašovacího formuláře)
+  privacy: 'https://www.ctuvemeste.cz/ochrana-osobnich-udaju/'          // adresa stránky se zásadami zpracování osobních údajů (zobrazí se u přihlašovacího formuláře)
 };
 const PENDING_DAYS = 30;        // po kolika dnech smazat adresy, které nepotvrdily
 const SIGNUP_DAILY_MAX = 60;    // ochrana přihlašovacího formuláře proti zneužití
 const BACKUPS_KEEP = 4;
 const TZ = 'Europe/Prague';
 const YELLOW = '#FFE95A';   // barva ročníku 2027 z webu (src/styles/tokens.css → --rocnik-2027); při novém ročníku změnit tady i v Admin.html
-const LOGO_URL = 'https://ctu-ve-meste.github.io/web/logo-ctu.png';   // logo „čtu“ (web: public/logo-ctu.png, z docs/brand/logo/logo_jen_ctu.svg); e-mailoví klienti neumí SVG, proto PNG. Po přepnutí domény změnit na https://www.ctuvemeste.cz/logo-ctu.png
+const LOGO_URL = 'https://www.ctuvemeste.cz/logo-ctu.png';   // logo „čtu“ (web: public/logo-ctu.png, z docs/brand/logo/logo_jen_ctu.svg); e-mailoví klienti neumí SVG, proto PNG. 
 const WEEKDAYS = ['neděle', 'pondělí', 'úterý', 'středa', 'čtvrtek', 'pátek', 'sobota'];
 
 /* ---------- pomocné ---------- */
@@ -718,7 +718,7 @@ function ghFetch_(method, path, payload) {
   return { code: res.getResponseCode(), body: res.getContentText() };
 }
 
-/** Adresa vydání na webu (WEB_URL bez lomítka na konci, např. https://ctu-ve-meste.github.io/web). */
+/** Adresa vydání na webu (WEB_URL bez lomítka na konci, např. https://www.ctuvemeste.cz). */
 function webIssueUrl_(mesic) { return prop_('WEB_URL').replace(/\/+$/, '') + '/newsletter/' + mesic + '/'; }
 
 /**
