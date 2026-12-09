@@ -29,7 +29,7 @@ const ORG = {
   privacy: 'https://www.ctuvemeste.cz/ochrana-osobnich-udaju/'          // adresa stránky se zásadami zpracování osobních údajů (zobrazí se u přihlašovacího formuláře)
 };
 const PENDING_DAYS = 30;        // po kolika dnech smazat adresy, které nepotvrdily
-const SIGNUP_DAILY_MAX = 60;    // ochrana přihlašovacího formuláře proti zneužití
+const SIGNUP_DAILY_MAX = 15;    // ochrana přihlašovacího formuláře proti zneužití
 const BACKUPS_KEEP = 4;
 const TZ = 'Europe/Prague';
 const YELLOW = '#FFE95A';   // barva ročníku 2027 z webu (src/styles/tokens.css → --rocnik-2027); při novém ročníku změnit tady i v Admin.html
@@ -360,9 +360,27 @@ function signupBudget_() {
   return true;
 }
 
+/** CAPTCHA (Cloudflare Turnstile). Zapne se vlastností skriptu TURNSTILE_SECRET; bez ní se ověření přeskočí. */
+function turnstileOn_() { return !!PropertiesService.getScriptProperties().getProperty('TURNSTILE_SECRET'); }
+function turnstileOk_(token) {
+  if (!token) return false;
+  try {
+    const r = UrlFetchApp.fetch('https://challenges.cloudflare.com/turnstile/v0/siteverify', {
+      method: 'post', muteHttpExceptions: true,
+      payload: { secret: prop_('TURNSTILE_SECRET'), response: String(token) }
+    });
+    return !!JSON.parse(r.getContentText()).success;
+  } catch (err) { return false; }
+}
+function turnstileFail_() {
+  const web = prop_('WEB_URL').replace(/\/+$/, '') + '/newsletter/';
+  return page_('Ověření se nepodařilo', '<p>Nepodařilo se ověřit, že jste člověk. Zkuste to prosím znovu na <a href="' + esc_(web) + '">formuláři na webu</a>.</p>');
+}
+
 function handleSignup_(p) {
   const GENERIC = page_('Skoro hotovo', '<p>Pokud tuto adresu ještě nemáme potvrzenou, poslali jsme vám potvrzovací e-mail. Kliknutím na odkaz v něm odběr dokončíte. Zkontrolujte i složku Spam.</p><p>Pokud už newsletter dostáváte, nemusíte dělat nic.</p>');
   if (p.website) return GENERIC;                                            // honeypot
+  if (turnstileOn_() && !turnstileOk_(p['cf-turnstile-response'])) return turnstileFail_();   // CAPTCHA
   if (!p.consent) return page_('Přihlášení', signupForm_('Bez souhlasu vás přihlásit nemůžeme.'));
   if (Date.now() - Number(p.ts || 0) < 3000) return GENERIC;                // příliš rychlé odeslání = robot
   const email = String(p.email || '').trim().toLowerCase();
@@ -437,7 +455,7 @@ function doGet(e) {
       ? page_('Odhlášeno', '<p>Hotovo, už vám nic nepošleme. Díky, že jste s námi četli.</p>')
       : page_('Odkaz nefunguje', '<p>Odkaz je neplatný. Napište nám na ' + ORG.mail + ' a odhlásíme vás ručně.</p>');
   }
-  if (p.a === 'signup') return page_('Newsletter', signupForm_());
+  if (p.a === 'signup') return turnstileOn_() ? turnstileFail_() : page_('Newsletter', signupForm_());   // s CAPTCHOU se přihlašuje jen na webu
   if (p.a === 'sample') return htmlPage_(buildHtml_(sampleData_(), '#', SAMPLE_BANNER, {}), 'Ukázka newsletteru');
   if (p.a === 'view') {
     const it = getIssueById_(p.i);
