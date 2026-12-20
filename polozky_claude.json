@@ -1,0 +1,132 @@
+{
+  "mesic": "2027-01",
+  "kafe_a_kniha": {
+    "cas": "",
+    "misto": "",
+    "adresa": "",
+    "odkaz": "",
+    "popis": "",
+    "datum": ""
+  },
+  "festival": [],
+  "svet_knih": [
+    {
+      "typ": "vyroci",
+      "nadpis": "Fráňa Šrámek: před 150 lety se narodil básník",
+      "text": "19. ledna uplynulo 150 let od narození Fráni Šrámka, českého básníka, prozaika a dramatika (1877–1952). V jeho díle se vracejí příroda a láska mladých lidí, kteří se nechtějí podřizovat konvencím. Můžete zkusit knihu Života bído, přec tě mám rád (1905) nebo román Tělo (1919), který silně zapůsobil na mladou generaci.",
+      "zivotni_data": "19. ledna 1877 – 1. července 1952",
+      "wiki_url": "",
+      "zdroj": "Wikidata / Wikipedie",
+      "odkaz": "https://cs.wikipedia.org/wiki/Fr%C3%A1%C5%88a_%C5%A0r%C3%A1mek",
+      "zahrnout": true,
+      "wiki_text": "",
+      "wiki_odkaz": "https://cs.wikipedia.org/wiki/Fr%C3%A1%C5%88a_%C5%A0r%C3%A1mek",
+      "wiki_uvod": "Fráňa Šrámek, křtěný František, rodným jménem František Šrámek, byl český básník, prozaik, dramatik a buřič.",
+      "wiki_dilo": [
+        "Jeho dílo lze rozdělit do těchto základních témat:",
+        "příroda",
+        "odpor k válce – svůj vztah k válce žene až k odmítání válek obranných",
+        "milostný vztah mladých lidí, neschopných se podřídit konvencím",
+        "Života bído, přec tě mám rád (1905) – vyjádření odporu k militarismu a Rakousku-Uhersku, obsahuje báseň Raport",
+        "Modrý a rudý (1906) – antimilitarismus, vzpoura proti válce, symbolika barev v názvu (modrá barva rakouské uniformy, červená barvou socialismu)",
+        "Nové básně (1928)",
+        "Ještě zní (1933) – zde již životní rezignace, hořkost, loučení",
+        "Rány, růže (1945) – vlastenecké básně, reakce na druhou světovou válku a na osvobození republiky",
+        "Tělo (1919) – román, silně působil na mladou generaci, u kritiky však vzbudil rozporné reakce",
+        "Past (1931)",
+        "Křižovatky (1913) – román, pesimismus, radostnou víru v mládí zastoupila skepse, láska vede ke zklamání"
+      ],
+      "foto": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d4/Fr%C3%A1%C5%88a_%C5%A0r%C3%A1mek_1932.jpg/330px-Fr%C3%A1%C5%88a_%C5%A0r%C3%A1mek_1932.jpg?utm_source=cs.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "foto_popisek": "Foto: Karel Čapek, Public domain (Wikimedia Commons)",
+      "foto_odkaz": "https://commons.wikimedia.org/wiki/File:Fr%C3%A1%C5%88a_%C5%A0r%C3%A1mek_1932.jpg",
+      "podle_wiki": true
+    },
+    {
+      "typ": "vyroci",
+      "nadpis": "Sto let od narození Edwarda Abbeyho",
+      "text": "Americký spisovatel a esejista Edward Abbey, který se věnoval životnímu prostředí a ochraně přírody, by 29. ledna oslavil 100 let od narození. Psal romány i naučnou literaturu.",
+      "zivotni_data": "29. ledna 1927 – 14. března 1989",
+      "wiki_url": "",
+      "zdroj": "Wikidata / Wikipedie",
+      "odkaz": "https://en.wikipedia.org/wiki/Edward_Abbey",
+      "zahrnout": true,
+      "foto": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/51/%22Black_Sun%22%2C_by_Edward_Abbey_%28cropped%29.jpg/330px-%22Black_Sun%22%2C_by_Edward_Abbey_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "foto_popisek": "Foto: Jacket Photo by Phillip Harrington, Public domain (Wikimedia Commons)",
+      "foto_odkaz": "https://commons.wikimedia.org/wiki/File:%22Black_Sun%22%2C_by_Edward_Abbey_%28cropped%29.jpg"
+    },
+    {
+      "typ": "vyroci",
+      "nadpis": "Sofi Oksanen má padesát – sáhněte po jejích knihách",
+      "text": "Finské spisovatelce finsko-estonského původu Sofi Oksanen bylo 7. ledna padesát let. K jejím knihám patří Stalinovy krávy (2003), Čas ztracených holubic (2012) i Psí park (2019). Česky vyšly v překladu Lindy Dejdarové v nakladatelství Odeon, takže je na co si o zimních večerech sáhnout.",
+      "zivotni_data": "nar. 7. ledna 1977",
+      "wiki_url": "",
+      "zdroj": "Wikidata / Wikipedie",
+      "odkaz": "https://cs.wikipedia.org/wiki/Sofi_Oksanen",
+      "zahrnout": true,
+      "wiki_text": "",
+      "wiki_odkaz": "https://cs.wikipedia.org/wiki/Sofi_Oksanen",
+      "wiki_uvod": "Sofi Oksanen je finská spisovatelka finsko-estonského původu.",
+      "wiki_dilo": [
+        "2003 Stalinovy krávy (Stalinin lehmät), český překlad Linda Dejdarová, Odeon, 2012, ISBN 978-80-207-1405-3",
+        "2005 Baby Jane, český překlad Linda Dejdarová, Odeon, 2014, ISBN 978-80-207-1586-9",
+        "2012 Čas ztracených holubic (Kun kyyhkyset katosivat), český překlad Linda Dejdarová, Odeon, 2013, ISBN 978-80-207-1507-4",
+        "2015 Norma, český překlad Linda Dejdarová, Odeon, 2016, ISBN 978-80-207-1733-7",
+        "2019 Psí park, český překlad Linda Dejdarová, Odeon, 2020, ISBN 978-80-207-1978-2"
+      ],
+      "foto": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f7/Sofi_Oksanen_-_Buchmesse_Wien_2022_%28b%29.JPG/330px-Sofi_Oksanen_-_Buchmesse_Wien_2022_%28b%29.JPG?utm_source=cs.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "foto_popisek": "Foto: C.Stadler/Bwag, CC BY-SA 4.0 (Wikimedia Commons)",
+      "foto_odkaz": "https://commons.wikimedia.org/wiki/File:Sofi_Oksanen_-_Buchmesse_Wien_2022_%28b%29.JPG",
+      "podle_wiki": true
+    },
+    {
+      "typ": "umrti",
+      "nadpis": "Vzpomínka na Franka Millera",
+      "text": "Nedávno zemřel americký spisovatel, scenárista a kreslíř komiksů Frank Miller, který se věnoval také filmové režii. Čtenáři jeho díla si na něj dnes s úctou vzpomenou.",
+      "zivotni_data": "27. ledna 1957 – 6. prosince 2026",
+      "wiki_url": "",
+      "zdroj": "Wikidata / Wikipedie",
+      "odkaz": "https://cs.wikipedia.org/wiki/Frank_Miller",
+      "zahrnout": false,
+      "wiki_text": "Frank Miller byl americký spisovatel, scenárista a kreslíř komiksů a také filmový režisér. Proslul zejména svými temnými a naturalistickými komiksovými příběhy Ronin, Daredevil: Znovuzrozený, Batman: Návrat temného rytíře, Sin City a 300. Pracoval na mnoha dílech pro významná vydavatelství, jako jsou Gold Key, DC Comics, Marvel a především Dark…",
+      "wiki_odkaz": "https://cs.wikipedia.org/wiki/Frank_Miller",
+      "wiki_uvod": "Frank Miller byl americký spisovatel, scenárista a kreslíř komiksů a také filmový režisér. Proslul zejména svými temnými a naturalistickými komiksovými příběhy Ronin, Daredevil: Znovuzrozený, Batman: Návrat temného rytíře, Sin City a 300. Pracoval na mnoha dílech pro významná vydavatelství, jako jsou Gold Key, DC Comics, Marvel a především Dark Horse Comics.",
+      "foto": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d4/FrankMiller_JimLee_DC%27s_2018PopUpShop2.jpg/330px-FrankMiller_JimLee_DC%27s_2018PopUpShop2.jpg?utm_source=cs.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "foto_popisek": "Foto: Daniel Benavides, CC BY 2.0 (Wikimedia Commons)",
+      "foto_odkaz": "https://commons.wikimedia.org/wiki/File:FrankMiller_JimLee_DC%27s_2018PopUpShop2.jpg"
+    },
+    {
+      "typ": "novinka",
+      "nadpis": "Magnesia Litera 2027 otevírá přihlašování knih",
+      "text": "Nakladatelé mohou přihlašovat svoje knihy do 18. ledna 2027, od 1. prosince 2026. Vítěze celostátních knižních cen vyhlásí 17. dubna 2027 ČT Art.",
+      "zivotni_data": "",
+      "wiki_url": "",
+      "zdroj": "Magnesia Litera",
+      "odkaz": "https://www.magnesia-litera.cz/",
+      "zahrnout": true
+    },
+    {
+      "typ": "novinka",
+      "nadpis": "Sedmý díl Dvora trnů a růží míří na pulty",
+      "text": "Nový příběh americké autorky Sarah J. Maas, A Court of Forgotten Melody, vyjde 12. ledna 2027. Patří k nejočekávanějším fantasy novinkám začátku roku.",
+      "zivotni_data": "",
+      "wiki_url": "",
+      "zdroj": "Beyond the Bookends",
+      "odkaz": "https://www.beyondthebookends.com/winter-book-releases/",
+      "zahrnout": true
+    },
+    {
+      "typ": "umrti",
+      "nadpis": "Vzpomínka na Margriet de Moor",
+      "text": "Nizozemská spisovatelka Margriet de Moor zemřela v 85 letech. Proslula románem Eerst grijs dan wit dan blauw, který získal AKO Literatuurprijs, a její knihy vyšly ve více než dvaceti jazycích.",
+      "zivotni_data": "",
+      "wiki_url": "",
+      "zdroj": "Hebban",
+      "odkaz": "https://www.hebban.nl/artikel/auteur-margriet-de-moor-overleden",
+      "zahrnout": false
+    }
+  ],
+  "vzkaz": "",
+  "ai": {
+    "vygenerovano": "2026-12-20"
+  }
+}
