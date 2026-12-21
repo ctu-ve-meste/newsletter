@@ -788,7 +788,36 @@ function countdownText_(iso) {
   return (n <= 4 ? 'Zbývají ' + n + ' dny.' : 'Zbývá ' + n + ' dní.');
 }
 
+/* ---------- UTM tagy v odkazech na náš web ---------- */
+
+/** Přidá utm_source/medium/campaign k odkazu na ctuvemeste.cz. Odkazy, které už nějaké utm_ mají (ručně vložené), nechá beze změny. */
+function utmUrl_(url, campaign, sep) {
+  const m = /^(https?:\/\/(?:www\.)?ctuvemeste\.cz(?::\d+)?(?:[\/?#]|$))([^#]*)(#.*)?$/i.exec(url);
+  if (!m || /[?&](?:amp;)?utm_/i.test(url)) return url;
+  const full = url.replace(/#.*$/, '');
+  const q = ['utm_source=newsletter', 'utm_medium=email', 'utm_campaign=' + encodeURIComponent(campaign)].join(sep);
+  return full + (full.indexOf('?') < 0 ? '?' : sep) + q + (m[3] || '');
+}
+/** HTML: projde href="…" (v atributu je & zapsané jako &amp;). */
+function utmHtml_(html, campaign) {
+  if (!campaign) return html;
+  return html.replace(/href="([^"]+)"/g, (all, u) => 'href="' + utmUrl_(u, campaign, '&amp;') + '"');
+}
+/** Text: projde holé adresy; koncovou interpunkci nechá mimo odkaz. */
+function utmText_(text, campaign) {
+  if (!campaign) return text;
+  return text.replace(/https?:\/\/[^\s<>"']+/g, u => {
+    const t = (/[.,;:!?)]+$/.exec(u) || [''])[0];
+    return utmUrl_(u.slice(0, u.length - t.length), campaign, '&') + t;
+  });
+}
+
 function buildHtml_(d, unsubUrl, banner, ctx) {
+  const html = buildHtmlRaw_(d, unsubUrl, banner, ctx);
+  return (ctx && ctx.archive) ? html : utmHtml_(html, d.mesic);
+}
+
+function buildHtmlRaw_(d, unsubUrl, banner, ctx) {
   ctx = ctx || {};
   const Y = YELLOW;
   const label = t => !t ? '' : `<div style="font:bold 11px Arial,sans-serif;letter-spacing:3px;color:${Y};text-transform:uppercase;margin-bottom:6px">${esc_(t)}</div>`;
@@ -872,6 +901,10 @@ ${foot}
 
 /** Prostá textová verze e-mailu (pro schránky, které ji preferují). */
 function buildText_(d, unsubUrl, ctx) {
+  const text = buildTextRaw_(d, unsubUrl, ctx);
+  return (ctx && ctx.archive) ? text : utmText_(text, d.mesic);
+}
+function buildTextRaw_(d, unsubUrl, ctx) {
   ctx = ctx || {};
   const L = [];
   L.push('čtu. ve městě', '');
