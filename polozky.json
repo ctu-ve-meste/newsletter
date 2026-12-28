@@ -6,20 +6,36 @@
     "adresa": "",
     "odkaz": "",
     "popis": "",
-    "datum": ""
+    "datum": "",
+    "zahrnout": false
   },
-  "festival": [],
+  "festival": [
+    {
+      "nadpis": "Zahrajte si festivalový kvíz",
+      "text": "Kolik toho víte o Čtu ve městě? Na webu máme nový kvíz. Vyberte si Pohodu, nebo si troufněte na Fajnšmekra. V obou na vás čeká deset otázek a na konci titul.\n\nFajnšmekři se můžou zapsat i do žebříčku.",
+      "zdroj": "",
+      "odkaz": "https://www.ctuvemeste.cz/kviz/",
+      "zahrnout": true
+    },
+    {
+      "nadpis": "Už jste viděli náš nový web a aplikaci?",
+      "text": "Rozhodli jsme se, že festivalový web zaslouží trochu péče, protože od 1. ročníku se v podstatě vůbec nezměnil. Proto jsme mu dali nový a přehlednější vzhled. Zároveň jsme upravili i naši aplikaci „Knižní seznamka a deník“, která nabízí funkce využitelné po celý rok – například zápisník přečtených knih, abyste nemuseli horko těžko vzpomínat, co jste četli před půl rokem.",
+      "zdroj": "",
+      "odkaz": "https://www.ctuvemeste.cz/",
+      "zahrnout": true
+    }
+  ],
   "svet_knih": [
     {
       "typ": "vyroci",
-      "nadpis": "Fráňa Šrámek slaví 150 let od narození",
-      "text": "19. ledna uplyne 150 let od narození Fráni Šrámka, českého básníka, dramatika a romanopisce, který byl také československým anarchistou. Je to milá příležitost sáhnout po některé z jeho knih.",
+      "nadpis": "Fráňa Šrámek: před 150 lety se narodil básník",
+      "text": "19. ledna uplyne 150 let od narození Fráni Šrámka, českého básníka, prozaika a dramatika (1877–1952). V jeho dílech je důležitá příroda a láska mladých lidí, kteří se nechtějí podřizovat konvencím. Můžete si od něj přečíst například básnickou sbírku Života bído, přec tě mám rád (1905) nebo román Tělo (1919), který silně zapůsobil na mladou generaci 20. let 20. století.",
       "zivotni_data": "19. ledna 1877 – 1. července 1952",
       "wiki_url": "",
       "zdroj": "Wikidata / Wikipedie",
-      "odkaz": "https://cs.wikipedia.org/wiki/Fr%C3%A1%C5%88a_%C5%A0r%C3%A1mek",
+      "odkaz": "https://cs.wikipedia.org/wiki/Fr%C3%A1%C5%88a_%C5%A0r%C3%A1mek?utm_source=ctuvemestenewsletter",
       "zahrnout": true,
-      "wiki_text": "Fráňa Šrámek, křtěný František, rodným jménem František Šrámek, byl český básník, prozaik, dramatik a buřič.",
+      "wiki_text": "",
       "wiki_odkaz": "https://cs.wikipedia.org/wiki/Fr%C3%A1%C5%88a_%C5%A0r%C3%A1mek",
       "wiki_uvod": "Fráňa Šrámek, křtěný František, rodným jménem František Šrámek, byl český básník, prozaik, dramatik a buřič.",
       "wiki_dilo": [
@@ -38,7 +54,8 @@
       ],
       "foto": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d4/Fr%C3%A1%C5%88a_%C5%A0r%C3%A1mek_1932.jpg/330px-Fr%C3%A1%C5%88a_%C5%A0r%C3%A1mek_1932.jpg?utm_source=cs.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
       "foto_popisek": "Foto: Karel Čapek, Public domain (Wikimedia Commons)",
-      "foto_odkaz": "https://commons.wikimedia.org/wiki/File:Fr%C3%A1%C5%88a_%C5%A0r%C3%A1mek_1932.jpg"
+      "foto_odkaz": "https://commons.wikimedia.org/wiki/File:Fr%C3%A1%C5%88a_%C5%A0r%C3%A1mek_1932.jpg",
+      "podle_wiki": true
     },
     {
       "typ": "vyroci",
@@ -48,21 +65,21 @@
       "wiki_url": "",
       "zdroj": "Wikidata / Wikipedie",
       "odkaz": "https://en.wikipedia.org/wiki/Edward_Abbey",
-      "zahrnout": true,
+      "zahrnout": false,
       "foto": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/51/%22Black_Sun%22%2C_by_Edward_Abbey_%28cropped%29.jpg/330px-%22Black_Sun%22%2C_by_Edward_Abbey_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
       "foto_popisek": "Foto: Jacket Photo by Phillip Harrington, Public domain (Wikimedia Commons)",
       "foto_odkaz": "https://commons.wikimedia.org/wiki/File:%22Black_Sun%22%2C_by_Edward_Abbey_%28cropped%29.jpg"
     },
     {
       "typ": "vyroci",
-      "nadpis": "Finská spisovatelka Sofi Oksanen slaví půlkulatiny",
-      "text": "7. ledna je tomu 50 let od narození finské spisovatelky Sofi Oksanen. Je to dobrá záminka podívat se do její tvorby.",
+      "nadpis": "Sofi Oksanen má padesát – sáhněte po jejích knihách",
+      "text": "Finské spisovatelce finsko-estonského původu Sofi Oksanen bude 7. ledna padesát let. K jejím knihám patří Stalinovy krávy (2003), Čas ztracených holubic (2012) i Psí park (2019). Česky vyšly v překladu Lindy Dejdarové v nakladatelství Odeon.",
       "zivotni_data": "nar. 7. ledna 1977",
       "wiki_url": "",
       "zdroj": "Wikidata / Wikipedie",
-      "odkaz": "https://cs.wikipedia.org/wiki/Sofi_Oksanen",
+      "odkaz": "https://cs.wikipedia.org/wiki/Sofi_Oksanen?utm_source=ctuvemestenewsletter",
       "zahrnout": true,
-      "wiki_text": "Sofi Oksanen je finská spisovatelka finsko-estonského původu.",
+      "wiki_text": "",
       "wiki_odkaz": "https://cs.wikipedia.org/wiki/Sofi_Oksanen",
       "wiki_uvod": "Sofi Oksanen je finská spisovatelka finsko-estonského původu.",
       "wiki_dilo": [
@@ -74,18 +91,19 @@
       ],
       "foto": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f7/Sofi_Oksanen_-_Buchmesse_Wien_2022_%28b%29.JPG/330px-Sofi_Oksanen_-_Buchmesse_Wien_2022_%28b%29.JPG?utm_source=cs.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
       "foto_popisek": "Foto: C.Stadler/Bwag, CC BY-SA 4.0 (Wikimedia Commons)",
-      "foto_odkaz": "https://commons.wikimedia.org/wiki/File:Sofi_Oksanen_-_Buchmesse_Wien_2022_%28b%29.JPG"
+      "foto_odkaz": "https://commons.wikimedia.org/wiki/File:Sofi_Oksanen_-_Buchmesse_Wien_2022_%28b%29.JPG",
+      "podle_wiki": true
     },
     {
       "typ": "umrti",
       "nadpis": "Vzpomínka na Franka Millera",
-      "text": "Nedávno zemřel americký spisovatel, scenárista a kreslíř komiksů Frank Miller, který se věnoval také filmové režii. Čtenáři jeho díla si na něj dnes s úctou vzpomenou.",
+      "text": "Nedávno zemřel Frank Miller, který byl americkým spisovatelem, scenáristou, kreslířem komiksů i filmovým režisérem. Proslul zejména svými temnými a naturalistickými komiksovými příběhy Ronin, Daredevil: Znovuzrozený, Batman: Návrat temného rytíře, Sin City a 300. Pracoval na mnoha dílech pro významná vydavatelství, jako jsou Gold Key, DC Comics, Marvel a především Dark Horse Comics.",
       "zivotni_data": "27. ledna 1957 – 6. prosince 2026",
       "wiki_url": "",
       "zdroj": "Wikidata / Wikipedie",
-      "odkaz": "https://cs.wikipedia.org/wiki/Frank_Miller",
-      "zahrnout": false,
-      "wiki_text": "Frank Miller byl americký spisovatel, scenárista a kreslíř komiksů a také filmový režisér. Proslul zejména svými temnými a naturalistickými komiksovými příběhy Ronin, Daredevil: Znovuzrozený, Batman: Návrat temného rytíře, Sin City a 300. Pracoval na mnoha dílech pro významná vydavatelství, jako jsou Gold Key, DC Comics, Marvel a především Dark…",
+      "odkaz": "https://cs.wikipedia.org/wiki/Frank_Miller?utm_source=ctuvemestenewsletter",
+      "zahrnout": true,
+      "wiki_text": "",
       "wiki_odkaz": "https://cs.wikipedia.org/wiki/Frank_Miller",
       "wiki_uvod": "Frank Miller byl americký spisovatel, scenárista a kreslíř komiksů a také filmový režisér. Proslul zejména svými temnými a naturalistickými komiksovými příběhy Ronin, Daredevil: Znovuzrozený, Batman: Návrat temného rytíře, Sin City a 300. Pracoval na mnoha dílech pro významná vydavatelství, jako jsou Gold Key, DC Comics, Marvel a především Dark Horse Comics.",
       "foto": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d4/FrankMiller_JimLee_DC%27s_2018PopUpShop2.jpg/330px-FrankMiller_JimLee_DC%27s_2018PopUpShop2.jpg?utm_source=cs.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
@@ -95,11 +113,11 @@
     {
       "typ": "novinka",
       "nadpis": "Magnesia Litera 2027 otevírá přihlašování knih",
-      "text": "Nakladatelé mohou přihlašovat svoje knihy do 18. ledna 2027, od 1. prosince 2026. Vítěze celostátních knižních cen vyhlásí 17. dubna 2027 ČT Art.",
+      "text": "Nakladatelé mohou přihlašovat své knihy už od 1. prosince, uzávěrka přihlášek je 18. ledna 2027. Vítěze celostátních knižních cen vyhlásí 17. dubna 2027 stanice ČT art.",
       "zivotni_data": "",
       "wiki_url": "",
       "zdroj": "Magnesia Litera",
-      "odkaz": "https://www.magnesia-litera.cz/",
+      "odkaz": "https://www.magnesia-litera.cz/?utm_source=ctuvemestenewsletter",
       "zahrnout": true
     },
     {
@@ -110,7 +128,7 @@
       "wiki_url": "",
       "zdroj": "Beyond the Bookends",
       "odkaz": "https://www.beyondthebookends.com/winter-book-releases/",
-      "zahrnout": true
+      "zahrnout": false
     },
     {
       "typ": "umrti",
@@ -123,5 +141,12 @@
       "zahrnout": false
     }
   ],
-  "vzkaz": ""
+  "vzkaz": "",
+  "rocnik": {
+    "zahrnout": true,
+    "nadpis": "Do 4. ročníku se přidávají nová města",
+    "datum_iso": "",
+    "text": "Jsme rádi, že mezi prvními městy, která vám můžeme představit pro další ročník, je Červená Řečice z Vysočiny. Číst se bude nejspíše v neděli 5. září odpoledne v zahradě místní knihovny. Další nová města vám oznámíme v následujících newsletterech, případně na našem webu nebo sociálních sítích.",
+    "odkaz": "https://www.ctuvemeste.cz/mesta/cervena-recice/"
+  }
 }
