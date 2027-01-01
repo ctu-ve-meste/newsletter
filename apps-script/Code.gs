@@ -1006,6 +1006,11 @@ function adminLoad(key) {
   const r = fetchJson_(prop_('ITEMS_URL'));
   if (r.code !== 200) throw new Error('Nepodařilo se načíst polozky.json (HTTP ' + r.code + ').');
   const data = JSON.parse(r.text);
+  // Dřív uložené (upravené, potvrzené nebo odeslané) číslo má přednost před čerstvým návrhem z GitHubu.
+  const saved = savedIssue_(data.mesic);
+  if (saved) {
+    return { data: saved.d, stats: stats_(saved.d.mesic), ai: { used: 0, total: 0, note: '' }, saved: { stav: saved.stav, kdy: saved.kdy } };
+  }
   let ai = { used: 0, total: 0, note: '' };
   try {
     const a = fetchJson_(aiUrl_());
@@ -1021,6 +1026,26 @@ function adminLoad(key) {
     ai.note = 'Návrh od AI se nepodařilo zpracovat (' + e.message + '), zobrazuje se návrh bez AI.';
   }
   return { data: data, stats: stats_(data.mesic), ai: ai };
+}
+
+/** Uložené číslo pro daný měsíc z listu Archiv (stav, čas uložení a data), nebo null. */
+function savedIssue_(mesic) {
+  const data = archSheet_().getDataRange().getValues();
+  for (let i = 1; i < data.length; i++) {
+    if (issueKey_(data[i][1]) === mesic) {
+      try { return { stav: String(data[i][3]), kdy: String(data[i][4]), d: JSON.parse(data[i][6]) }; } catch (e) { return null; }
+    }
+  }
+  return null;
+}
+
+/** Tlačítko „Uložit úpravy“: uloží rozpracované číslo jako koncept (případný plán odeslání se zruší, je nutné znovu potvrdit). */
+function adminSave(key, d) {
+  checkKey_(key);
+  if (!/^\d{4}-\d{2}$/.test(d.mesic || '')) throw new Error('Číslo nemá měsíc ve tvaru RRRR-MM.');
+  saveIssue_(d, 'koncept');
+  log_('newsletter uložen', subject_(d));
+  return true;
 }
 
 function stats_(mesic) {

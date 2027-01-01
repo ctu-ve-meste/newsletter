@@ -33,6 +33,7 @@
   <div id="aibar" class="aibar" style="display:none"></div>
   <div id="form"></div>
   <div id="buttons" style="display:none">
+    <button class="sec" onclick="save()">Uložit úpravy</button>
     <button class="sec" onclick="preview()">Náhled</button>
     <button class="sec" onclick="send('test')">Poslat test mně</button>
     <button onclick="schedule()" id="schedBtn">Potvrdit a naplánovat na 1. v měsíci</button>
@@ -144,6 +145,18 @@ function collect(){
   });
   return out;
 }
+function showSaved(sv){
+  if (!sv) return;
+  var b = el('aibar'); b.style.display='block'; b.className='aibar on';
+  b.textContent = 'Načteno uložené číslo (stav: '+sv.stav+', uloženo '+sv.kdy+'). Tvoje úpravy se neztratily.'
+    +(sv.stav==='naplánováno' ? ' Číslo je potvrzené a odešle se samo.' : ' Číslo ještě není potvrzené k odeslání.');
+}
+function save(){
+  var d = collect();
+  google.script.run.withSuccessHandler(function(){
+    el('status').textContent = 'Úpravy uloženy jako koncept. Pokud bylo číslo naplánované, plán se zrušil: po kontrole náhledu ho znovu potvrď.';
+  }).withFailureHandler(fail).adminSave(KEY, d);
+}
 function showAi(a){
   var b = el('aibar'); a = a || {};
   b.style.display = 'block';
@@ -192,7 +205,7 @@ function unschedule(){
 }
 
 google.script.run.withSuccessHandler(function(r){
-  D = r.data; showStats(r.stats); showAi(r.ai); render();
+  D = r.data; showStats(r.stats); showAi(r.ai); showSaved(r.saved); render();
 }).withFailureHandler(fail).adminLoad(KEY);
 </script>
 </body>
